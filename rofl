@@ -1,0 +1,1 @@
+podman run --security-opt label=disable --security-opt unmask=ALL --device /dev/fuse --privileged --arch=amd64 --rm -it -v /run:/run test
