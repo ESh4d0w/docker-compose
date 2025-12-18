@@ -72,12 +72,26 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
+      - name: test meta no json
+        run: |
+          cat <<'EOF'
+          ${{ steps.meta.outputs.tags }}
+          EOF
+
+      - name: test meta
+        run: |
+          cat <<'EOF'
+          ${{ toJSON(steps.meta.outputs.tags) }}
+          EOF
+
       - name: test out
         run: |
           cat <<'EOF'
+          ${{ toJSON(steps.meta.outputs.tags) }}
+          EOF
+          cat <<'EOF'
           ${{ toJson(steps.meta) }}
           EOF
-          echo ${{ steps.meta.outputs.tags }}
           echo ${{ steps.meta.outputs.labels }}
 
       # Build and push Docker image with Buildx (don't push on PR)
